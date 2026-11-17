@@ -1,0 +1,9 @@
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import api from '../api';
+export default function CreatePost(){
+ const [form,setForm]=useState({postType:'LOST',categoryId:'',title:'',description:'',location:'',eventDate:''});const [error,setError]=useState('');const navigate=useNavigate();
+ function change(e){setForm({...form,[e.target.name]:e.target.value});}
+ async function submit(e){e.preventDefault();setError('');try{const payload={...form,categoryId:Number(form.categoryId)};const {data}=await api.post('/posts',payload);navigate(`/posts/${data.postId??data.id??''}`);}catch(err){setError(err.response?.data?.message||'Could not create post. Check category ID and required fields.');}}
+ return <div className="narrow"><div className="section-head"><div><p className="eyebrow">COMMUNITY BOARD</p><h1>Create a post</h1></div></div><form className="panel form-grid" onSubmit={submit}>{error&&<div className="alert span2">{error}</div>}<label>Post type<select name="postType" value={form.postType} onChange={change}><option value="LOST">I lost something</option><option value="FOUND">I found something</option></select></label><label>Category ID<input name="categoryId" type="number" min="1" required value={form.categoryId} onChange={change} placeholder="Enter category ID"/></label><label className="span2">Title<input name="title" maxLength="150" required value={form.title} onChange={change}/></label><label className="span2">Description<textarea name="description" rows="5" required value={form.description} onChange={change}/></label><label>Location<input name="location" value={form.location} onChange={change}/></label><label>Date<input name="eventDate" type="date" value={form.eventDate} onChange={change}/></label><div className="span2"><button className="btn">Publish post</button></div></form></div>;
+}

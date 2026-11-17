@@ -1,0 +1,9 @@
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '../auth';
+export default function Register(){
+ const [form,setForm]=useState({studentId:'',password:'',fullName:'',email:''});const [error,setError]=useState('');const [message,setMessage]=useState('');const {register,loading}=useAuth();const navigate=useNavigate();
+ function change(e){setForm({...form,[e.target.name]:e.target.value});}
+ async function submit(e){e.preventDefault();setError('');setMessage('');try{await register(form);setMessage('Registration successful. Please sign in.');setTimeout(()=>navigate('/login'),900);}catch(err){setError(err.response?.data?.message||'Registration failed. Check the information and try again.');}}
+ return <div className="auth-wrap"><form className="panel auth-panel" onSubmit={submit}><p className="eyebrow">JOIN THE COMMUNITY</p><h1>Create account</h1>{error&&<div className="alert">{error}</div>}{message&&<div className="success">{message}</div>}<label>Full name<input name="fullName" required value={form.fullName} onChange={change}/></label><label>Student ID<input name="studentId" required value={form.studentId} onChange={change}/></label><label>Email<input name="email" type="email" value={form.email} onChange={change}/></label><label>Password<input name="password" type="password" minLength="8" required value={form.password} onChange={change}/></label><button className="btn full" disabled={loading}>{loading?'Creating…':'Register'}</button><p className="center muted">Already registered? <Link to="/login">Sign in</Link></p></form></div>;
+}

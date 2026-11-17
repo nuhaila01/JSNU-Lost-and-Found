@@ -1,0 +1,444 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f7f7f8;
+    color: #29252a;
+}
+
+.navbar {
+    background: white;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+}
+
+.navbar h2 {
+    color: #981d36;
+}
+
+.navbar h2 span {
+    color: #333;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #444;
+}
+
+.register, .hero-buttons button {
+    background: #981d36;
+    color: white;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.hero {
+    background: #981d36;
+    color: white;
+    padding: 85px 10%;
+    min-height: 390px;
+}
+
+.hero > p:first-child {
+    letter-spacing: 3px;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 54px;
+    line-height: 1.2;
+}
+
+.hero h1 span {
+    color: #f3c5ce;
+}
+
+.subtitle {
+    max-width: 550px;
+    line-height: 1.8;
+    margin: 20px 0;
+    color: #f4e4e7;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.hero-buttons .outline {
+    background: transparent;
+    border: 1px solid white;
+}
+
+.content {
+    max-width: 1100px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+.content h2 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.content > p {
+    color: #777;
+    margin-bottom: 25px;
+}
+
+.filters {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.filters input, .filters select {
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: white;
+}
+
+.filters input {
+    flex: 1;
+}
+
+.empty {
+    background: white;
+    padding: 60px 20px;
+    text-align: center;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    color: #777;
+}
+
+.empty h3 {
+    color: #333;
+    margin-bottom: 12px;
+}
+
+footer {
+    background: #29252a;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+footer p {
+    color: #ccc;
+    margin-top: 10px;
+}
+
+@media (max-width: 650px) {
+    .navbar, nav {
+        flex-wrap: wrap;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .filters {
+        flex-direction: column;
+    }
+}
+
+.posts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 22px;
+    margin-top: 28px;
+}
+
+.post-card {
+    background: white;
+    border: 1px solid #e8e8e8;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.post-card h3 {
+    margin: 16px 0 10px;
+    color: #29272b;
+}
+
+.post-description {
+    color: #777;
+    line-height: 1.6;
+    min-height: 45px;
+}
+
+.post-type {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.post-type.lost {
+    background: #fff0e8;
+    color: #bd5a28;
+}
+
+.post-type.found {
+    background: #e8f5ed;
+    color: #27834b;
+}
+
+.post-details {
+    border-top: 1px solid #eee;
+    margin-top: 18px;
+    padding-top: 12px;
+    color: #666;
+    font-size: 14px;
+}
+
+.post-details p {
+    margin: 9px 0;
+}
+
+.post-footer {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid #eee;
+    padding-top: 14px;
+    margin-top: 15px;
+    color: #888;
+    font-size: 12px;
+}
+
+.status {
+    color: #27834b;
+    font-weight: bold;
+}
+
+.error-message {
+    color: #b42318;
+}
+
+.brand {
+    cursor: pointer;
+}
+
+.navbar nav button {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font: inherit;
+    padding: 10px;
+}
+
+.navbar nav button:hover {
+    color: #922b3d;
+}
+
+.welcome {
+    color: #922b3d;
+    font-weight: 600;
+}
+
+.message {
+    margin: 15px auto;
+    max-width: 1100px;
+    padding: 14px 18px;
+    border-radius: 8px;
+    background: #f9e9ec;
+    color: #842537;
+    display: flex;
+    justify-content: space-between;
+}
+
+.message button {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+.form-page {
+    max-width: 1100px;
+    margin: 55px auto;
+    padding: 20px;
+    min-height: 400px;
+}
+
+.app-form,
+.detail-card {
+    max-width: 600px;
+    margin: auto;
+    padding: 35px;
+    background: white;
+    border: 1px solid #eee;
+    border-radius: 14px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.05);
+}
+
+.app-form h1,
+.detail-card h1 {
+    color: #922b3d;
+    margin-top: 0;
+}
+
+.app-form label {
+    display: block;
+    margin: 17px 0 7px;
+    font-weight: 600;
+    color: #333;
+}
+
+.app-form input,
+.app-form select,
+.app-form textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.app-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.primary-button,
+.secondary-button,
+.danger-button {
+    padding: 12px 18px;
+    margin-top: 18px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.primary-button {
+    background: #922b3d;
+    color: white;
+}
+
+.primary-button:hover {
+    background: #741e30;
+}
+
+.secondary-button {
+    background: #eee;
+    color: #333;
+}
+
+.danger-button {
+    background: #b42318;
+    color: white;
+}
+
+.form-switch {
+    margin-top: 22px;
+    text-align: center;
+}
+
+.form-switch button {
+    border: none;
+    background: transparent;
+    color: #922b3d;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.detail-card {
+    max-width: 750px;
+    line-height: 1.8;
+}
+
+.detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.empty {
+    background: white;
+    padding: 35px;
+    margin-top: 25px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.post-card .primary-button {
+    width: 100%;
+}
+
+@media (max-width: 700px) {
+    .navbar {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .navbar nav {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .form-page {
+        margin: 20px auto;
+    }
+
+    .app-form,
+    .detail-card {
+        padding: 22px;
+    }
+}
+
+
+/* Administrator dashboard and always-visible navigation */
+.account-menu { position: relative; }
+.account-trigger { white-space: nowrap; }
+.account-dropdown { position: absolute; right: 0; top: calc(100% + 8px); z-index: 20; min-width: 145px; padding: 8px; background: #fff; border: 1px solid #e8e0e2; border-radius: 9px; box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+.account-dropdown button { width: 100%; text-align: left; border-radius: 6px; }
+.admin-dashboard { max-width: 1200px; }
+.admin-dashboard > h1 { color: #922b3d; margin: 8px 0; }
+.eyebrow { color: #922b3d; font-weight: 700; letter-spacing: 2px; font-size: 12px; }
+.admin-stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; margin: 26px 0 36px; }
+.admin-stat { display:flex; flex-direction:column; gap:7px; background:#fff; border:1px solid #eee; border-radius:12px; padding:22px; }
+.admin-stat strong { font-size:30px; color:#922b3d; }
+.admin-stat span { color:#777; }
+.admin-section { margin: 34px 0; }
+.admin-section h2 { margin-bottom: 14px; color:#302b2d; }
+.admin-table-wrap { overflow-x:auto; background:#fff; border:1px solid #eee; border-radius:12px; }
+.admin-table { width:100%; border-collapse:collapse; min-width:760px; }
+.admin-table th,.admin-table td { padding:13px 15px; border-bottom:1px solid #eee; text-align:left; vertical-align:middle; }
+.admin-table th { background:#faf6f7; color:#6d2837; font-size:13px; }
+.admin-table td { font-size:14px; }
+.admin-table td small { display:block; color:#888; margin-top:4px; max-width:260px; white-space:normal; }
+.admin-actions { display:flex; flex-wrap:wrap; gap:5px; }
+.compact { margin:0; padding:8px 10px; font-size:12px; }
+.admin-status { font-weight:700; font-size:12px; }
+.admin-status.active { color:#27834b; }
+.admin-status.resolved { color:#95620b; }
+.admin-status.archived { color:#888; }
+@media(max-width:700px){.admin-stats{grid-template-columns:1fr}.account-dropdown{right:auto;left:0}}
+.navbar nav .register { background: #981d36; color: #fff; border-radius: 6px; padding: 11px 16px; }
+.navbar nav .register:hover { background: #741e30; color: #fff; }

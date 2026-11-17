@@ -1,0 +1,4 @@
+import { useEffect,useState } from 'react';
+import api from '../api';
+import { useAuth } from '../auth';
+export default function Profile(){const {user}=useAuth();const [profile,setProfile]=useState(user);const [error,setError]=useState('');useEffect(()=>{api.get('/users/me').then(r=>setProfile(r.data)).catch(e=>setError(e.response?.data?.message||'Could not load profile.'));},[]);return <div className="narrow"><p className="eyebrow">ACCOUNT</p><h1>My profile</h1>{error&&<div className="alert">{error}</div>}<div className="panel profile"><p><b>Full name</b><br/>{profile?.fullName||'—'}</p><p><b>Student ID</b><br/>{profile?.studentId||'—'}</p><p><b>Email</b><br/>{profile?.email||'—'}</p><p><b>Role</b><br/>{profile?.role||'—'}</p></div></div>;}
