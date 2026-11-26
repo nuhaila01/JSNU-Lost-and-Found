@@ -1,5 +1,6 @@
 
 import React, { useEffect, useState } from 'react';
+import XiaoYue from './components/XiaoYue';
 
 const API = 'http://localhost:8080/api';
 
@@ -901,6 +902,7 @@ function App() {
                     find their way home.
                 </p>
             </footer>
+            <XiaoYue key={user?.userId || 'guest'} />
         </div>
     );
 }
